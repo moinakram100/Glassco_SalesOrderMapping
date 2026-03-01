@@ -1,0 +1,20 @@
+   <core:FragmentDefinition
+       xmlns="sap.m"
+       xmlns:core="sap.ui.core">
+       <SelectDialog
+           id="salesOrderValueHelp"
+           noDataText="Loading..."
+           title="Select Sales Order"
+           search="onSalesOrderValueHelpSearch"
+           liveChange="onSalesOrderValueHelpSearch"
+           confirm="onSalesOrderValueConfirmItem"
+           items="{salesOrderNoModel>/}"
+           initialFocus="SearchField">
+           <StandardListItem id="salesOrderListItem"
+               title="{salesOrderNoModel>SalesOrder}"
+               description="{salesOrderNoModel>SalesOrderItem}"
+               iconDensityAware="false"
+               iconInset="false"
+               type="Active" />
+       </SelectDialog>
+   </core:FragmentDefinition>

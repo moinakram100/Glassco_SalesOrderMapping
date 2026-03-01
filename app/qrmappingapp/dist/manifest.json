@@ -1,0 +1,186 @@
+{
+	"_version": "1.76.0",
+	"sap.app": {
+		"id": "com.glassco.qrmappingapp",
+		"type": "application",
+		"i18n": {
+			"bundleUrl": "i18n/i18n.properties",
+			"supportedLocales": [
+				""
+			]
+		},
+		"applicationVersion": {
+			"version": "0.0.1"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"resources": "resources.json",
+		"sourceTemplate": {
+			"id": "@sap/generator-fiori:basic",
+			"version": "1.19.3",
+			"toolsId": "ab48e98a-62ea-4e00-a5be-b6df43970222"
+		},
+		"dataSources": {
+			"mainService": {
+				"uri": "/odata/v4/qr-mapping/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"odataVersion": "4.0"
+				}
+			}
+		},
+		"crossNavigation": {
+			"inbounds": {
+				"qrmappingapp-Managed": {
+					"semanticObject": "qrmappingapp",
+					"action": "Managed",
+					"title": "{{qrmappingapp-Managed.flpTitle}}",
+					"signature": {
+						"parameters": {},
+						"additionalParameters": "allowed"
+					}
+				},
+				"SalesOrderMapping_Obj-Managed": {
+					"semanticObject": "SalesOrderMapping_Obj",
+					"action": "Managed",
+					"title": "{{SalesOrderMapping_Obj-Managed.flpTitle}}",
+					"subTitle": "{{SalesOrderMapping_Obj-Managed.flpSubtitle}}",
+					"signature": {
+						"parameters": {},
+						"additionalParameters": "allowed"
+					}
+				}
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"icons": {
+			"icon": "",
+			"favIcon": "",
+			"phone": "",
+			"phone@2": "",
+			"tablet": "",
+			"tablet@2": ""
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"flexEnabled": true,
+		"dependencies": {
+			"minUI5Version": "1.142.0",
+			"libs": {
+				"sap.m": {},
+				"sap.ui.core": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "com.glassco.qrmappingapp.i18n.i18n",
+					"supportedLocales": [
+						""
+					]
+				}
+			},
+			"": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {
+					"operationMode": "Server",
+					"autoExpandSelect": true,
+					"earlyRequests": true
+				}
+			}
+		},
+		"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				}
+			]
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"controlAggregation": "pages",
+				"controlId": "app",
+				"transition": "slide",
+				"type": "View",
+				"viewType": "XML",
+				"path": "com.glassco.qrmappingapp.view",
+				"async": true,
+				"viewPath": "com.glassco.qrmappingapp.view"
+			},
+			"routes": [
+				{
+					"name": "RouteHome",
+					"pattern": ":?query:",
+					"target": [
+						"TargetHome"
+					]
+				},
+				{
+					"name": "onRouteCreateSalesOrder",
+					"pattern": "salesOrder",
+					"target": [
+						"TargetSalesOrderMapping"
+					]
+				},
+				{
+					"name": "onRouteDashboard",
+					"pattern": "dashboard",
+					"target": [
+						"TargetTrackingDashboard"
+					]
+				},
+				{
+					"name": "onRouteMonitoringTile",
+					"pattern": "report",
+					"target": [
+						"TargetMonitoringTile"
+					]
+				}
+			],
+			"targets": {
+				"TargetHome": {
+					"id": "Home",
+					"name": "Home"
+				},
+				"TargetSalesOrderMapping": {
+					"id": "SalesOrderCreation",
+					"name": "SalesOrderMapping"
+				},
+				"TargetTrackingDashboard": {
+					"id": "ProductionTrackingDashboard",
+					"name": "ProductionTrackingDashboard"
+				},
+				"TargetMonitoringTile": {
+					"id": "stockReport",
+					"name": "StockMonitoring"
+				}
+			}
+		},
+		"rootView": {
+			"viewName": "com.glassco.qrmappingapp.view.App",
+			"type": "XML",
+			"id": "App",
+			"async": true
+		},
+		"flexBundle": false
+	},
+	"sap.cloud": {
+		"public": true,
+		"service": "SalesOrderMapping"
+	}
+}

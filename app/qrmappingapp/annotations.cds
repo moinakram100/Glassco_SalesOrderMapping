@@ -1,0 +1,1 @@
+using qrMapping as service from '../../srv/QrMappingService';

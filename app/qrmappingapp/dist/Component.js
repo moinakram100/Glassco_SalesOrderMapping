@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/UIComponent","com/glassco/qrmappingapp/model/models","sap/ui/model/json/JSONModel"],(e,t,i)=>{"use strict";return e.extend("com.glassco.qrmappingapp.Component",{metadata:{manifest:"json",interfaces:["sap.ui.core.IAsyncContentCreation"]},init(){e.prototype.init.apply(this,arguments);this.setModel(t.createDeviceModel(),"device");const o=sap.ui.require.toUrl("com/glassco/qrmappingapp/images/");const s=new i({path:o});this.setModel(s,"imageModel");this.getRouter().initialize()}})});
+//# sourceMappingURL=Component.js.map

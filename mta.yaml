@@ -1,0 +1,138 @@
+_schema-version: 3.3.0
+ID: Glassco_SalesOrderMapping
+description: A simple CAP project.
+version: 1.0.0
+modules:
+- name: Glassco_SalesOrderMapping-srv
+  type: nodejs
+  path: gen/srv
+  requires:
+  - name: Glassco_SalesOrderMapping-auth
+  - name: Glassco_SalesOrderMapping-connectivity
+  - name: Glassco_SalesOrderMapping-destination
+  - name: Glassco_SalesOrderMapping-destination-service
+  provides:
+  - name: srv-api
+    properties:
+      srv-url: ${default-url}
+  parameters:
+    buildpack: nodejs_buildpack
+    instances: 1
+  build-parameters:
+    builder: npm-ci
+- name: Glassco_SalesOrderMapping-app-content
+  type: com.sap.application.content
+  path: .
+  requires:
+  - name: Glassco_SalesOrderMapping-repo-host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - comglasscoqrmappingapp.zip
+      name: comglasscoqrmappingapp
+      target-path: resources/
+- name: comglasscoqrmappingapp
+  type: html5
+  path: app/qrmappingapp
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+- name: Glassco_SalesOrderMapping-destination-content
+  type: com.sap.application.content
+  requires:
+  - name: Glassco_SalesOrderMapping-destination-service
+    parameters:
+      content-target: true
+  - name: Glassco_SalesOrderMapping-repo-host
+    parameters:
+      service-key:
+        name: Glassco_SalesOrderMapping-repo-host-key
+  - name: Glassco_SalesOrderMapping-auth
+    parameters:
+      service-key:
+        name: Glassco_SalesOrderMapping-auth-key
+  parameters:
+    content:
+      instance:
+        destinations:
+        - Name: SalesOrderMapping_Glassco_SalesOrderMapping_repo_host
+          ServiceInstanceName: Glassco_SalesOrderMapping-html5-service
+          ServiceKeyName: Glassco_SalesOrderMapping-repo-host-key
+          sap.cloud.service: SalesOrderMapping
+        - Authentication: OAuth2UserTokenExchange
+          Name: SalesOrderMapping_Glassco_SalesOrderMapping_auth
+          ServiceInstanceName: Glassco_SalesOrderMapping-auth
+          ServiceKeyName: Glassco_SalesOrderMapping-auth-key
+          sap.cloud.service: SalesOrderMapping
+        existing_destinations_policy: ignore
+  build-parameters:
+    no-source: true
+resources:
+- name: Glassco_SalesOrderMapping-auth
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      tenant-mode: dedicated
+      xsappname: Glassco_SalesOrderMapping-${org}-${space}
+    path: ./xs-security.json
+    service: xsuaa
+    service-plan: application
+- name: Glassco_SalesOrderMapping-connectivity
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: connectivity
+    service-plan: lite
+- name: Glassco_SalesOrderMapping-destination
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: destination
+    service-plan: lite
+- name: Glassco_SalesOrderMapping-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: true
+      init_data:
+        instance:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          - Authentication: NoAuthentication
+            HTML5.DynamicDestination: true
+            HTML5.ForwardAuthToken: true
+            Name: srv-api
+            ProxyType: Internet
+            Type: HTTP
+            URL: ~{srv-api/srv-url}
+          existing_destinations_policy: update
+      version: 1.0.0
+    service: destination
+    service-name: Glassco_SalesOrderMapping-destination-service
+    service-plan: lite
+  requires:
+  - name: srv-api
+- name: Glassco_SalesOrderMapping-repo-host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-name: Glassco_SalesOrderMapping-html5-service
+    service-plan: app-host
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+  - builder: custom
+    commands:
+    - npm ci
+    - npx cds build --production

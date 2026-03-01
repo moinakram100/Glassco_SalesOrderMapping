@@ -1,0 +1,55 @@
+###
+POST http://localhost:4004/odata/v4/qr-mapping/InnerContainer
+Content-Type: application/json
+
+{
+    "ICID": "20250930IC00000002",
+    "OCID": "",
+    "ICQRCode": "54236OLGEJ",
+    "ICQRCodeurl": "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fglassco-dev.launchpad.cfapps.in30.hana.ondemand.com%2F9f96be3f-4a39-4d68-a275-61648be76d20.qrportal.glasscocomdeliveryapp-0.0.1%2Findex.html%23%2Finfo%2F20250930IC00000002%22"
+}
+
+###
+PUT http://localhost:4004/odata/v4/qr-mapping/InnerContainer('20260212IC00000020')
+Content-Type: application/json
+
+{
+    "SalesOrder" : ""
+}
+
+###
+PUT http://localhost:43125/odata/v4/qr-mapping/InnerCont('20251113IC00000005')
+Content-Type: application/json
+
+{
+    "OCID" : " "
+}
+
+###
+PUT http://localhost:4004/odata/v4/qr-mapping/MaterialBox('462025-00000001')
+Content-Type: application/json
+
+{
+    "ICID" : ""
+
+}
+
+###
+DELETE http://localhost:4004/odata/v4/qr-mapping/InnerContainer('20250930IC00000003')
+
+###
+DELETE http://localhost:4004/odata/v4/qr-mapping/InnerContainer('20251113IC00000006')
+
+###
+DELETE http://localhost:39073/odata/v4/qr-mapping/MaterialBox('462025-00000001	')
+
+###
+GET http://localhost:4004/odata/v4/qr-mapping/OuterContainer('20260212OC10000015')
+
+###
+GET http://localhost:4004/odata/v4/qr-mapping/InnerContainer
+
+###
+GET http://localhost:4004/odata/v4/qr-mapping/getMappingDataBySalesOrder(SalesOrder='10000000',Item='')
+###
+GET http://localhost:46421/odata/v4/qr-mapping/getTotalScannedQuantity(SalesOrder='10000000',Item='')

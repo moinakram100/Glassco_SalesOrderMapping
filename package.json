@@ -1,0 +1,147 @@
+{
+  "name": "Glassco_SalesOrderMapping",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^3.26.4",
+    "@sap-cloud-sdk/http-client": "^3",
+    "@sap-cloud-sdk/resilience": "^3",
+    "@sap/cds": "^9",
+    "express": "^4",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0",
+    "mbt": "^1.2.29",
+    "rimraf": "^5.0.5"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-qrmappingapp": "cds watch --open com.glassco.qrmappingapp/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy Glassco_SalesOrderMapping --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
+  },
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ],
+  "cds": {
+    "requires": {
+      "glassco_dev_0009": {
+        "kind": "odata-v2",
+        "model": "srv/external/glassco_dev_0009",
+        "[production]": {
+          "credentials": {
+            "destination": "glassco-dev-0009",
+            "path": "sap/opu/odata/sap/API_PRODUCT_SRV"
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "destination": "glassco-dev-0009",
+            "path": "sap/opu/odata/sap/API_PRODUCT_SRV"
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "glassco_dev_0109": {
+        "kind": "odata-v2",
+        "model": "srv/external/glassco_dev_0109",
+        "[production]": {
+          "credentials": {
+            "destination": "glassco-dev-0109",
+            "path": "/sap/opu/odata/sap/API_SALES_ORDER_SRV"
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "destination": "glassco-dev-0109",
+            "path": "/sap/opu/odata/sap/API_SALES_ORDER_SRV"
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "glassco_dev_0106": {
+        "kind": "odata-v2",
+        "model": "srv/external/glassco_dev_0106",
+        "[production]": {
+          "credentials": {
+            "destination": "glassco-dev-0106",
+            "path": "/sap/opu/odata/sap/API_OUTBOUND_DELIVERY_SRV;v=0002"
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "destination": "glassco-dev-0106",
+            "path": "/sap/opu/odata/sap/API_OUTBOUND_DELIVERY_SRV;v=0002"
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "glassco_dev_0164": {
+        "kind": "odata-v2",
+        "model": "srv/external/glassco_dev_0164",
+        "[production]": {
+          "credentials": {
+            "destination": "glassco-dev-0164",
+            "path": "/sap/opu/odata/sap/API_MATERIAL_STOCK_SRV"
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "destination": "glassco-dev-0164",
+            "path": "/sap/opu/odata/sap/API_MATERIAL_STOCK_SRV"
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "glassco_dev_ZOUTERCONTAINER_REST": {
+        "kind": "odata",
+        "model": "srv/external/glassco_dev_ZOUTERCONTAINER_REST",
+        "[production]": {
+          "credentials": {
+            "destination": "glassco-dev-ZOUTERCONTAINER_REST",
+            "path": "/sap/opu/odata4/sap/zcontainer_srv/srvd/sap/zcontainer/0001/"
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "destination": "glassco-dev-ZOUTERCONTAINER_REST",
+            "path": "/sap/opu/odata4/sap/zcontainer_srv/srvd/sap/zcontainer/0001/"
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "glassco_dev_0108": {
+        "kind": "odata-v2",
+        "model": "srv/external/glassco_dev_0108",
+        "[production]": {
+          "credentials": {
+            "destination": "glassco-dev-0108",
+            "path": "/sap/opu/odata/sap/API_MATERIAL_DOCUMENT_SRV"
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "destination": "glassco-dev-0108",
+            "path": "/sap/opu/odata/sap/API_MATERIAL_DOCUMENT_SRV"
+          }
+        },
+        "csrf": true,
+        "csrfInBatch": true
+      },
+      "[production]": {
+        "connectivity": true,
+        "auth": "xsuaa"
+      }
+    }
+  }
+}

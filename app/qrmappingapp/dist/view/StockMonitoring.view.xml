@@ -1,0 +1,264 @@
+<mvc:View controllerName="com.glassco.qrmappingapp.controller.StockMonitoring"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:f="sap.f"
+    xmlns:l = "sap.ui.layout"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt">
+   
+     <ScrollContainer id="invoice_Scrollcontainer" vertical="true" height="100%">
+      <tnt:ToolHeader id="invoiceByDate__MappingshellOnlyMandatoryControls" class="sapUiTinyMargin header_nav">
+            <Title id="invoiceByDate__Mapping_Title" textAlign="Center" text="SO Packing and Scanning Dashboard" wrapping="false">
+                <layoutData>
+                    <OverflowToolbarLayoutData id="invoiceByDate__Mapping_OverflowToolbarLayoutData" priority="Disappear" />
+                </layoutData>
+            </Title>
+            <ToolbarSpacer id="invoiceByDate__Mapping_ToolbarSpacer" />
+           
+        </tnt:ToolHeader>
+
+
+        <l:VerticalLayout id="invoiceByDate__VerticalLayout" width="100%">
+            <l:BlockLayout id="invoiceByDate__BlockLayout" background="Dashboard" >
+
+             <l:BlockLayoutRow id="invoiceByDate_BlockLayoutRow3">
+                     <l:BlockLayoutCell id="invoiceByDate_BlockLayoutCell3" width="95%">
+                     <HBox id="invoiceSalesOrderHBox" class="salesOrderArea">
+                        <Label id="invoiceSalesOrderLabel" text="Sales Order" class="sapUiTinyMargin" design="Bold"/>
+                        <Input id="invoiceSalesOrderInput" class="search_input" valueHelpRequest="_onOpenSalesValueHelp" showValueHelp="true"/>
+                      </HBox>  
+                     <Table
+                        id="invoice_Table"
+                        width="auto"
+                        contextualWidth="Auto"
+                        class="borderedTable"
+                        sticky="ColumnHeaders"
+                        selectionChange="onSelectionChange"
+                        items="{salesOrderTableModel>/}"
+                        growingScrollToLoad="true"
+                    >
+                        <headerToolbar>
+                            <OverflowToolbar id="invoice__OverflowToolbar3">
+                                <Title
+                                    id="invoice__Title3"
+                                    text="Inventory Details"
+                                    textAlign="Center"
+                                    level="H2"
+                                />
+                                <ToolbarSpacer id="invoice__ToolbarSpacer3" />
+                            </OverflowToolbar>
+                        </headerToolbar>
+
+                        <columns>
+                          
+                            <Column
+                                id="invoice__Colu10"
+                                width="70px"
+                                hAlign="Center"
+                                mergeDuplicates="true"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                popinDisplay="Inline"
+                            >
+                                <Label
+                                    id="invoice__nLabel0"
+                                    text="SO Number"
+                                />
+                            </Column>
+                            <Column
+                                id="invoice__C1olu1"
+                                width="70px"
+                                hAlign="Center"
+                                mergeDuplicates="true"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                popinDisplay="Inline"
+                            >
+                                <Label
+                                    id="invoice__Labedl2"
+                                    text="SO Item"
+                                />
+                            </Column>
+                            <Column
+                                id="invoice__Col10"
+                                width="70px"
+                                hAlign="Center"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                popinDisplay="Inline"
+                            >
+                                <Label
+                                    id="invoice__lebel10"
+                                    text="Material"
+                                />
+                            </Column>
+                            <Column
+                                id="invoice__C1olum"
+                                width="70px"
+                                hAlign="Center"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                popinDisplay="Inline"
+                            >
+                                <Label
+                                    id="invoice__L1abdel4"
+                                    text="Order Qty"
+                                />
+                            </Column>
+
+                            <Column
+                                id="invoice__Col4"
+                                width="70px"
+                                hAlign="Center"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                popinDisplay="Inline"
+                            >
+                                <Label
+                                    id="invoice__label4"
+                                    text="Transfer Qty"
+                                />
+                            </Column>
+
+                            <Column
+                                id="invoice__Col5"
+                                width="70px"
+                                hAlign="Center"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                popinDisplay="Inline"
+                            >
+                                <Label
+                                    id="invoice__label5"
+                                    text="Pending Transfer"
+                                    wrapping="true"
+                                />
+                            </Column>
+                            <Column
+                                id="invoice__Col6"
+                                width="70px"
+                                hAlign="Center"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                popinDisplay="Inline"
+                            >
+                                <Label
+                                    id="invoice__label6"
+                                    text="Pack Size"
+                                />
+                            </Column>
+                            <Column
+                                id="invoice__Col7"
+                                width="70px"
+                                hAlign="Center"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                popinDisplay="Inline"
+                            >
+                                <Label
+                                    id="invoice__label7"
+                                    text="No of Inner Scanned"
+                                    wrapping="true"
+                                />
+                            </Column>
+                              <Column
+                                id="invoice__Col8"
+                                width="70px"
+                                hAlign="Center"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                popinDisplay="Inline"
+                            >
+                                <Label
+                                    id="invoice__label8"
+                                    text="Pcs Scanned Qty"
+                                    wrapping="true"
+                                />
+                            </Column>
+                              <Column
+                                id="invoice__Col9"
+                                width="70px"
+                                hAlign="Center"
+                                demandPopin="true"
+                                minScreenWidth="Tablet"
+                                popinDisplay="Inline"
+                            >
+                                <Label
+                                    id="invoice__label9"
+                                    text="Pending Scanned Qty"
+                                    wrapping="true"
+                                />
+                            </Column>
+                          
+                         
+                        </columns>
+
+                        <ColumnListItem
+                            id="invoice__columnListItem"
+                            class="borderedRow"
+                            press="onMaterialRowSelect"
+                        >
+                            <cells>
+                                <Text
+                                    id="invoice__Text1"
+                                    class="inputItem"
+                                    text="{salesOrderTableModel>SalesOrder}"
+                                />
+
+                                <Text
+                                    id="invoice__Text2"
+                                    class="inputItem"
+                                    text="{salesOrderTableModel>SalesOrderItem}"
+                                />
+                                <Text
+                                    id="invoice__Text3"
+                                    class="inputItem"
+                                    text="{salesOrderTableModel>Material}"
+                                />
+                                <Text
+                                    id="invoice__Text4"
+                                    class="inputItem"
+                                    text="{salesOrderTableModel>RequestedQuantity}"
+                                />
+                                <Text
+                                    id="invoice__Text5"
+                                    class="inputItem"
+                                    text="{salesOrderTableModel>TransferQty}"
+                                />
+                                <Text
+                                    id="invoice__Text6"
+                                    class="inputItem"
+                                    text="{salesOrderTableModel>PendingTransfer}"
+                                />
+                                <Text
+                                    id="invoice__Text7"
+                                    class="inputItem"
+                                    text="{salesOrderTableModel>PackSize}"
+                                />
+                                <Text
+                                    id="invoice__Text8"
+                                    class="inputItem"
+                                    text="{salesOrderTableModel>InnerScanned}"
+                                />
+                                <Text
+                                    id="invoice__Text9"
+                                    class="inputItem"
+                                    text="{salesOrderTableModel>ScannedQty}"
+                                />
+                                <Text
+                                    id="invoice__Text10"
+                                    class="inputItem"
+                                    text="{salesOrderTableModel>PendingQty}"
+                                />                               
+                            </cells>
+                        </ColumnListItem>
+                    </Table>
+
+                     </l:BlockLayoutCell>
+             </l:BlockLayoutRow>    
+           </l:BlockLayout>
+        </l:VerticalLayout>
+     </ScrollContainer>
+
+ 
+</mvc:View>

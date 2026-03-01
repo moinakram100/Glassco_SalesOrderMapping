@@ -1,0 +1,104 @@
+<mvc:View controllerName="com.glassco.qrmappingapp.controller.Home"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:f="sap.f"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt">
+   
+    <OverflowToolbar
+        id="home_overflowToolbar"
+        height="50px"
+
+    >
+        <Title
+            id="pageHeader"
+            text="Sales Order Mapping &amp; Inventory Dashboard"
+            
+        />
+    </OverflowToolbar>
+    <Page
+        id="home_page"
+        showHeader="false"
+       
+    >
+        <content>
+
+            <GenericTile
+                id="home_salesOrderTile"
+                class="sapUiSmallMarginBegin sapUiSmallMarginTop tileLayout"
+                header="Sales Order QR Mapping"
+                press="onPressCreateSalesOrder"
+            >
+                <TileContent id="home_salesOrderTileContent">
+                    <ImageContent
+                        id="home_salesOrderTileIcon"
+                        src="sap-icon://sales-order"
+                    />
+                </TileContent>
+            </GenericTile>
+            
+            
+           
+            <GenericTile
+                id="home_trackingDashTile"
+                class="sapUiSmallMarginBegin sapUiSmallMarginTop tileLayout"
+                header="Inventory Dashboard For Warehouse"
+                press="onPressProductionTrackDashboard"
+            >
+                <TileContent id="home_trackingDashTileContent">
+                    <ImageContent
+                        id="home_trackingDashTileIcon"
+                        src="sap-icon://factory"
+                    />
+                </TileContent>
+            </GenericTile>
+
+             <GenericTile
+                id="home_packingTile"
+                class="sapUiSmallMarginBegin sapUiSmallMarginTop tileLayout"
+                header="Packing"
+                press="onPressPackingTile"
+                visible="false"
+            >
+                <TileContent id="home_packingTileContent">
+                    <ImageContent
+                        id="home_packingTileIcon"
+                        src="sap-icon://factory"
+                    />
+                </TileContent>
+            </GenericTile>
+
+            <GenericTile
+                id="home_displayQRTile"
+                class="sapUiSmallMarginBegin sapUiSmallMarginTop tileLayout"
+                header="QR Info Portal"
+                press="onPressDisplayQR"
+                visible="false"
+            >
+                <TileContent id="home_displayQRTileContent">
+                    <ImageContent
+                        id="home_displayQRTileIcon"
+                        src="sap-icon://qr-code"
+                    />
+                </TileContent>
+            </GenericTile>
+
+            <GenericTile
+                id="home_invoiceTile"
+                class="sapUiSmallMarginBegin sapUiSmallMarginTop tileLayout"
+                header="Sales Order Monitoring"
+                press="onPressInvoiceTile"
+            >
+                <TileContent id="home_invoiceTileContent">
+                    <ImageContent
+                        id="home_invoiceQRTileIcon"
+                        src="sap-icon://end-user-experience-monitoring"
+                    />
+                </TileContent>
+            </GenericTile>
+
+            
+        </content>
+    </Page>
+ 
+</mvc:View>

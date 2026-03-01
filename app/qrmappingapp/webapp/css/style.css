@@ -1,0 +1,472 @@
+.dashboardTable th{
+    border: 1px solid #ddd;
+    background-color: #e9f6f7;
+}
+.borderedTable{
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+}
+.dashboardTable td{
+    border: 1px solid #ddd;
+}
+.sapMTableTH {  
+    border-top: 1px solid #e5e5e5;
+}
+.borderedTable .borderedRow .sapMListTblCell,.OCborderedTable .borderedRow .sapMListTblCell {
+    border-left: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+    padding: 3px;
+}
+.borderedTable .sapUiSizeCompact .sapMListTblNavCol, .sapUiSizeCompact .sapMListTblSelCol,.OCborderedTable .sapUiSizeCompact .sapMListTblNavCol, .sapUiSizeCompact .sapMListTblSelCol{
+    border-left: 1px solid #ddd;
+}
+.borderedTable .sapMListTblHeaderCell,.OCborderedTable .sapMListTblHeaderCell {
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+}
+.submitBtnBox{
+    display: flex;
+    justify-content: end;
+}
+.qrImage{
+    margin: 88px;
+}
+
+.tableBorder {
+    border-collapse: separate; 
+    border-spacing: 0; 
+    border-radius: 8px; 
+    overflow: hidden;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+}
+
+.generateQr_area{
+    display: flex;
+    justify-content: end;
+}
+.header_nav{
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    z-index: 1;
+    color: black !important;
+}
+ 
+.invMappingLayout .sapUiFormM:not(.sapUiFormEdit) .sapUiFormResGridCont {
+    margin-top: -2.25rem;
+    padding-bottom: 1.75rem;
+}
+
+.dashboardTable th{
+    border: 1px solid #ddd;
+    background-color: #e9f6f7;
+}
+
+.submitBtnBox{
+    display: flex;
+    justify-content: end;
+}
+.qrImage{
+    margin: 88px;
+}
+.qr-container>p {
+    font-size: 5px;
+}
+.scannedQtyText{
+    font-weight: normal !important;
+}
+
+.tableBorder {
+    border-collapse: separate; 
+    border-spacing: 0; 
+    border-radius: 8px; 
+    overflow: hidden;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+}
+
+.generateQr_area{
+    display: flex;
+    justify-content: end;
+}
+.header_nav{
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.fbox{
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .tankNo_box {
+    width: 25%;
+    display: flex;
+    justify-content: space-between;
+
+  }
+
+  .ibox{
+    display: flex;
+    justify-content: right;
+    float: right;
+    align-items: start;
+    /* background-color: yellow; */
+  }
+
+  .image_text {
+    font-size: 14px;
+    text-align: center; 
+    margin-left: 10px; 
+}
+
+.shape_text{
+    font-weight: bold;
+    font-size: 1em;
+    /* color: #6B3AB4; */
+}
+
+ 
+.invMappingLayout .sapUiFormM:not(.sapUiFormEdit) .sapUiFormResGridCont {
+    margin-top: -2.25rem;
+    padding-bottom: 1.75rem;
+}
+/* for sales to oc mapping screen */
+.dealerDetail_form{
+    border: 2px solid red;
+    display: flex;
+    justify-content: space-between;
+    margin-right: 10%;
+    width : 100%;
+    border: 1px solid #ddd;
+}
+.scanner_btn{
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    width: min-content;
+    border-radius: 3px;
+    margin-left: -1px !important;
+    margin: 0px 10px;
+}
+.onQrScannerClass,.salerOrderList{
+    cursor: pointer !important;
+}
+
+.sapTntToolHeader .sapMTitle {
+    text-shadow: none;
+    font-family: "72-Semibold","72-Semiboldfull","72","72full",Arial,Helvetica,sans-serif;
+    font-size: 1rem;
+    line-height: 1.625rem;
+    color: black !important;
+    font-weight: bold;
+  }
+
+  /* Default style */
+.myCustomText {
+    font-size: 16px;
+    color: black;
+  }
+  .orderComboBox{
+    width: 200px !important;
+  }
+
+
+  @media screen and (min-width: 300px) and (max-width: 800px) {
+    .responsiveValueHelp{
+        width : 90% !important;
+    }
+    .responsiveInput{
+        width: 95% !important;
+    }
+    .responsiveInput2{
+        width :100% !important;
+    }
+    .productionBox{
+        margin-left: -2% !important;
+    }
+    .productionOrderInputStyle{
+        width: 175px !important;
+    }
+    .orderComboBox{
+       margin-left: 44.3%;
+       width: 175px !important;
+    }
+    .CustomerInputField{
+        margin-left: 24.5% !important;
+        width: 175px !important;
+    }
+    .sapMListTblSubCntRow{
+      display: flex;
+      justify-content: space-between;
+    }
+    .goButton{
+       margin-top: 30px;
+       margin-left: 65.5%;
+    }
+    .orderSelectArea{
+        width: 200px !important;
+    }
+    .salesOrderArea{
+        margin-left: -44px !important;
+    }
+    .search_input{
+        width: 97% !important;
+    }
+    .formInput{
+        width: 95% !important;
+    }
+    .scanner_btn{
+        width: 100% !important;
+    }
+    .valueHelpArea{
+        width: 100% !important;
+        display: flex;
+        justify-content: space-between;
+    }
+    .orderDetailsValueHelpClass{
+        width: 80% !important;
+    }
+    .printBtn{
+        margin-right: 10% !important;
+    }
+    .batchInputStyle{
+        width : 105% !important;
+    }
+    .btnArea{
+        width: 100% !important;
+    }
+    .batchBox{
+        width: 100% !important;
+    }
+  }
+
+
+  .orderDetailsHeaderCss {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap; 
+  width: 100%;
+}
+
+  .btnArea{
+     width: 50%;
+     display: flex;
+     justify-content: end;
+  }
+  .batchBox{
+        width: 50%;
+    }
+
+  .valueHelpArea,.btnBox{
+    width: 25%;
+  }
+
+
+
+  .orderBtnStyle{
+    margin-left: -27%;
+  }
+  .btnStyle{
+    margin-left: -35px !important;
+  }
+  
+.confirmation_box{
+    width: 98.8% !important;
+    margin: 0px 0.6%;
+}
+.sapUiLocalBusyIndicatorShowContainer>div.sapUiLocalBusyIndicatorAnimation {
+box-shadow: none !important;
+background-color: transparent !important;
+}
+
+.actualDataStyle{
+    font-weight: bold;
+}
+
+.sapUiBlockLayoutSizeL:not(.sapUiBlockLayoutKeepFontSize) .sapUiBlockCellContent {
+    padding: 1rem 2rem !important;
+    font-size: var(--sapFontLargeSize);
+}
+.orderDeailsHeader{
+ /* border : 2px solid red !important; */
+ display: flex;
+ justify-content: space-between;
+}
+
+
+/* packing screen css */
+
+.packingScannerArea {
+   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+   background-color: white;
+   margin : 0.5%;
+   padding: 1%;
+}
+
+.gridScanner_btn{
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-radius: 3px;
+    margin-left: -15px !important;
+    margin: 0px 5px;
+    margin-bottom: -15px;
+}
+
+/* delivery screen  */
+
+.deliveryPage_title,deliveryPage_title{
+    color: black !important;
+}
+
+.filterLayout{
+     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+     width: 99%;
+     margin: 0 0.5%;
+     padding: 0.3rem;
+     border-radius: 2px;
+     background-color: #fff;
+}
+.header_nav{
+    width: 99%;
+    margin : 0.5%;
+}
+.objectHeader{
+    width : 99%;
+    margin: 0.5%;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.icontabStyle{
+    width: 99% !important;
+}
+.sapMOHR .sapMITH {
+    position: relative;
+    margin:2% 0% ;
+}
+
+.dashboardTable th{
+    border: 1px solid #ddd;
+    background-color: #e9f6f7;
+}
+.borderedTable{
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+}
+.dashboardTable td{
+    border: 1px solid #ddd;
+}
+.sapMTableTH {  
+    border-top: 1px solid #e5e5e5;
+}
+.borderedTable .borderedRow .sapMListTblCell,.OCborderedTable .borderedRow .sapMListTblCell {
+    border-left: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+    padding: 3px;
+}
+.borderedTable .sapUiSizeCompact .sapMListTblNavCol, .sapUiSizeCompact .sapMListTblSelCol,.OCborderedTable .sapUiSizeCompact .sapMListTblNavCol, .sapUiSizeCompact .sapMListTblSelCol{
+    border-left: 1px solid #ddd;
+}
+.borderedTable .sapMListTblHeaderCell,.OCborderedTable .sapMListTblHeaderCell {
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+}
+
+.tableBorder {
+    border-collapse: separate; 
+    border-spacing: 0; 
+    border-radius: 8px; 
+    overflow: hidden;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+}
+
+.sapUiLocalBusyIndicatorShowContainer>div.sapUiLocalBusyIndicatorAnimation {
+box-shadow: none !important;
+background-color: transparent !important;
+}
+
+.header_logo{
+    height: 4rem !important;
+}
+.header_nav{
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.errorMesg{
+    width : 98.7%;
+    margin: 0px 0.6%;
+    border-radius : 10px;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 2px 0px;
+}
+
+.dealerDetail_form{
+    border: 2px solid red;
+    display: flex;
+    justify-content: space-between;
+    margin-right: 10%;
+    width : 100%;
+    border: 1px solid #ddd;
+}
+
+.oc_headerText{
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 0.4rem;
+}
+
+.formLayout{
+    border: 1px solid #ddd;
+}
+.qrImage{
+    margin: 60px;
+    width: 200px;
+    height: 200px;
+}
+.sapTntToolHeader .sapMTitle {
+    color : black !important;
+}
+
+@media screen and (min-width: 300px) and (max-width: 630px) {
+    /* qr portal */
+    .qrImage{
+       height: 280px;
+       width: 280px;
+       margin : 30% 6.5%;
+   }
+   .sapMListTblSubCntRow{
+        display: flex;
+        justify-content: space-between;
+    }
+
+  
+    .errorMesgRespnsive{
+        width : 96% !important;
+        margin: 0px 2% !important;
+    }
+    .responsiveColumn{
+        display: flex !important;
+        justify-content: space-between !important;
+        width: 70% !important;
+    }
+    .icDetailsForm{
+        width: 96% !important;
+        margin-left: 2% !important;
+    }
+}
+
+.tableScrollFix{
+    max-height: 350px;
+}
+.deleteBtn{
+    cursor: pointer;
+}
+
+
+
+ 

@@ -1,0 +1,317 @@
+<mvc:View
+    controllerName="com.glassco.qrmappingapp.controller.ProductionTrackingDashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l = "sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:tnt="sap.tnt"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <ScrollContainer id="dashboard2_ScrollContainer" vertical="true" height="100%">
+        <tnt:ToolHeader id="d2shellOnlyMandatoryControls" class="sapUiTinyMargin header_nav">
+            <Title id="dashboard2_Title" class="page_title" text="Inventory Dashboard for Warehouse" wrapping="false">
+                <layoutData>
+                    <OverflowToolbarLayoutData id="dashboard2_OverflowToolbarLayoutData" priority="Disappear" />
+                </layoutData>
+            </Title>
+            <ToolbarSpacer id="dashboard2_ToolbarSpacer" />
+            
+        </tnt:ToolHeader>
+
+        <l:VerticalLayout id="dashboard2_VerticalLayout" width="100%">
+            <l:BlockLayout id="dashboard2_BlockLayout" background="Dashboard">
+
+             <l:BlockLayoutRow id="dashboard2_BlockLayoutRow3">
+                    <l:BlockLayoutCell id="dashboard2_GenBlockLayoutCell3" width="90%">
+                    <FlexBox id="trackingDash_firstLayoutHBox2" class="headerDashboard" wrap="Wrap" >
+                    <!-- batch id valueHelp -->
+                      <HBox id="batchIdArea" class="valueHelpArea" visible="false">
+                         <Label id="trackingDash_batchLabel" text="Batch ID" class="sapUiTinyMargin" design="Bold"/>
+                         <Input id="productionDashboard_batchId" showValueHelp="true" valueHelpRequest="_onDashboardBatchValueHelp"/>
+                      </HBox>
+                      <!-- ocId valuehelp -->
+                      <HBox id="ocIdArea" class="valueHelpArea" visible="false">
+                         <Label id="trackingDash_ocLabel" text="OC ID" class="sapUiTinyMargin" design="Bold"/>
+                         <Input id="productionDashboard_ocID" showValueHelp="true" valueHelpRequest="_onDashboardOCValueHelp" />
+                      </HBox>
+                      <!-- sales order valueHelp -->
+                      <HBox id="salesOrderArea" class="valueHelpArea">
+                         <Label id="trackingDash_salesOrderLabel" text="Sales Order" class="sapUiTinyMargin" design="Bold"/>
+                         <Input id="productionDashboard_salesOrder" showValueHelp="true" valueHelpRequest="_onDashboardSalesOrderValueHelp" />
+                      </HBox>
+                      <!-- manufacturing date valuehelp -->
+                      <HBox id="mfgDateArea" class="valueHelpArea" visible="false">
+                         <Label id="trackingDash_datepickerLabel" text=" Manufacturing Date" class="sapUiTinyMargin" design="Bold" />
+                         <DatePicker id="DP1" placeholder="Enter Date" change="handleChange" class="sapUiSmallMarginBottom" displayFormat="YYYY-MM-dd" valueFormat="YYYY-MM-dd"/>
+                      </HBox>
+                      <HBox id="btnArea" class="btnBox">
+                         <Button id="trackingDash_goBtn" text="GO" type="Emphasized" class="sapUiTinyMarginBegin" press="_onGoButtonPress" visible="false"/>
+                         <Button id="trackingDash_resetBtn" icon="sap-icon://refresh" type="Default" class="sapUiTinyMarginBegin" press="_onResetButtonPress" visible="false"/>
+                      </HBox>
+                    </FlexBox>
+                    </l:BlockLayoutCell>
+                </l:BlockLayoutRow>
+
+                <l:BlockLayoutRow id="dashboard_shapeLayout" visible="false">
+                    <l:BlockLayoutCell id="dashboard2_GenBlockLayoutCell" width="90%">
+                       <VBox id="trackingDash_firstLayoutVbox">
+                    
+                <HBox 
+                id="trackingDash_firstLayoutHBox"
+                items="{orderModel>/}" 
+                justifyContent="Center" 
+                wrap="Wrap"
+                alignItems="Center">
+              <items>
+                  <VBox 
+                      binding="{orderModel>}"  
+                      justifyContent="Center" 
+                      alignItems="Center">
+                      
+                      <layoutData>
+                          <FlexItemData styleClass="sapUiSmallMarginEnd"/>
+                      </layoutData>
+
+                      <Image
+                          id="trackingDash_containerIcon"
+                          src="{imageModel>/path}image.png"
+                          alt="{orderModel>OCID}"
+                          width="120px"
+                          class="shape_image"
+                          height="60px"
+                          press=".onImageClick" />
+                      
+                      <Text 
+                          id="trackingDash_containerIconOcCode"
+                          text="{orderModel>OCID}" 
+                          class="shape_text"
+                          textAlign="Center" />
+                  </VBox>
+              </items>
+          </HBox>
+                </VBox>
+                    </l:BlockLayoutCell>
+                </l:BlockLayoutRow>
+
+
+                <l:BlockLayoutRow id="dashboard_ContainerDetailsLayout" visible="false">
+                    <l:BlockLayoutCell id="dashboard2_GenBlockLayoutCell2" width="90%">
+                    <Dialog
+                            id="dashboarDeatislDetailQrDialog"
+                            title="QR Code"
+                         >
+                            <customHeader>
+                                <Toolbar id="trackingDash_toolbar">
+                                    <Title text="QR Code" id="trackingDash_dialogTitle"/>
+                                    <ToolbarSpacer id="trackingDash_innerToolbar"/>
+                                    <Button
+                                        id="trackingDash_dialogCloseBtn"
+                                        icon="sap-icon://decline"
+                                        press="onCloseQRDialog"
+                                    />
+                                </Toolbar>
+                            </customHeader>
+                            <content>
+                                <Image
+                                    class="qrImage"
+                                    id="dashboardDetailsqrImage"
+                                    src=""
+                                    width="200px"
+                                    height="200px"
+                                />
+                            </content>
+                            <buttons>
+                                <Button
+                                    id="trackingDash_dialogPrintBtn"
+                                    text="Print QR"
+                                    press="onDashboardPrintQR"
+                                    type="Emphasized"
+                                />
+                            </buttons>
+                        </Dialog> 
+            <IconTabBar
+            id="idIconTabBar"
+            select=".onFilterSelect"
+            class="sapUiResponsiveContentPadding">
+            <items>
+              <IconTabFilter id="tankDialogDetailsTab"
+                icon="sap-icon://detail-more"
+                iconColor="Positive"
+                text="OC Details"
+                key="initial">
+           <VBox id="tankDialogDetailsTabVBox" class="tank_info_box sapUiResponsiveMargin">
+             <FlexBox id="tankDialogDetailsTabFlexBox" class="fbox">
+             <HBox class="dash_hbox" id="trackingDash_ocCodeHbox">
+               <Text id="tankDialogDetailsTabTankNo" text="OC Code"  width="100%"/>
+               <Text text=":" id="tank_colon"/>  
+             </HBox>
+               <VBox id="f1" width="50%" class="ibox">
+               <Text id="tankDialogDetailsTabTankNoText" class="details_text" text="{fragmentModel>/OCID}"/>
+               </VBox>
+             </FlexBox>
+
+             <FlexBox id="tankDialogDetailsTabFlexBoxSalesOrder" class="fbox">
+             <HBox class="dash_hbox" id="trackingDash_SalesOrderHbox">
+               <Text id="tankDialogDetailSalesOrder" text="Sales Order"  width="100%"/>
+               <Text text=":" id="SalesOrder"/>
+               </HBox>
+               <VBox id="SalesOrderVbox" class="ibox" width="50%">
+               <Text id="SalesOrderText" class="details_text" text="{fragmentModel>/SalesOrder}" />
+               </VBox>
+             </FlexBox>
+
+             <FlexBox id="tankDialogDetailsTabFlexBox7" class="fbox">
+             <HBox class="dash_hbox" id="trackingDash_ocQrCodeHbox">
+               <Text id="tankDialogDeocqesexpp" text=" OC QR Code" />
+               <Text text=":" id="qr_colon"/>
+               </HBox>
+                <VBox id="f8" class="ibox" width="50%">
+               <Link id="trackingDash_openQrLink" text="{fragmentModel>/OCQRCode}" press="_onOCQrCodeLink" />
+                 </VBox>
+             </FlexBox>
+
+               <FlexBox id="tankDialogDetailsTabFlexBox3" class="fbox">
+             <HBox class="dash_hbox" id="trackingDash_statusHbox">
+               <Text id="tankDialogDetailsTabDip" text="Status" />
+               <Text text=":" id="dipQty_colon"/>
+               </HBox>
+               <VBox id="f4" class="ibox" width="50%">
+               <Text id="tankDialogDetailsTabDipText"  class="details_text" text="{fragmentModel>/Status}" />
+               </VBox>
+             </FlexBox>
+           </VBox>
+      </IconTabFilter>   
+
+      
+
+
+        <!-- Enter IC Code Code -->
+			<IconTabFilter id="tankDialogEnterDipTab"
+				icon="sap-icon://create"
+				iconColor="Positive"
+				text="IC Details"
+        count="{path: 'fragmentModel>/ICs', formatter: '.countFormatter'}"
+				key="Heavy">   
+           <SearchField liveChange=".onSearchOCItem" placeholder="Search by IC Code" id="trackingDash_icSearchField"/>
+               <Table
+                   class="OCborderedTable"
+                   id="dashboardOCproduct_ProductTable"
+                   items="{fragmentModel>/ICs}"
+                   growingThreshold="10"
+                   growing="true"
+                   growingScrollToLoad="true"
+                  selectionChange="onSelectionChange">
+                   <columns>
+                     
+                     <Column hAlign="Center" id="trackingDash_productIdColumn" demandPopin="true" minScreenWidth="Tablet" popinDisplay="Inline">
+                       <header>
+                         <Text text="Production Order" id="trackingDash_productIdText" />
+                       </header>
+                     </Column>
+                     <Column hAlign="Center" id="trackingDash_productCodeColumn" demandPopin="true" minScreenWidth="Tablet" popinDisplay="Inline">
+                       <header>
+                         <Text text="Material Code" id="trackingDash_productText" />
+                       </header>
+                     </Column>
+                     <Column id="trackingDash_icCodeColumn" hAlign="Center" demandPopin="true" minScreenWidth="Tablet" popinDisplay="Inline">
+                       <header>
+                         <Text id="trackingDash_icCodeText" text="IC Code" />
+                       </header>
+                     </Column>
+                     
+                     <Column hAlign="Center" id="trackingDash_icQrColumn" demandPopin="true" minScreenWidth="Tablet" popinDisplay="Inline">
+                       <header>
+                         <Text text="IC Qr Code" id="trackingDash_icQrText"/>
+                       </header>
+                     </Column>
+                     
+                   
+                   </columns>
+                   <ColumnListItem id="trackingDash_icColumnList" class="borderedRow" type="Navigation" press="onIcRowSelect">
+                     <cells>
+                      
+                       <Text id="trackingDash_productOrderValue" text="{fragmentModel>ProductionOrder}" />
+                       <Text id="trackingDash_materialValue" text="{fragmentModel>Material}" />
+                       <Text id="trackingDash_icidValue" text="{fragmentModel>ICID}"/>
+                       <Link id="trackingDash_icQrCode" text="{fragmentModel>ICQRCode}" press="onDashboardICQrCode"/> 
+                       
+                     </cells>
+                   </ColumnListItem>
+                 </Table>    
+      </IconTabFilter> 
+
+      <IconTabFilter id="DialogBoxDetails"
+				icon="sap-icon://create"
+				iconColor="Positive"
+				text="Box Details"
+        enabled="false"
+        count="{path: 'boxModelData>/boxes', formatter: '.countFormatter'}"
+				key="boxKey">  
+                <SearchField id="trackingDash_boxSearchField" placeholder="Search by Product ID, Material, or QR Code" liveChange=".onSearchBoxItem"/>
+                 <Table
+                   class="OCborderedTable"
+                   id="detailsFragemnt_boxTable"
+                   items="{boxModelData>/boxes}"
+                   growing="true"
+                   growingThreshold="10"
+                   growingScrollToLoad="true"
+                  selectionChange="onSelectionChange">
+                   <columns>
+                   <Column minScreenWidth="Tablet" demandPopin="true" popinDisplay="Inline" hAlign="Center" id="trackingDash_boxProductIdColumn" >
+                       <header>
+                         <Text text="Product ID" id="trackingDash_boxProductIdText" />
+                       </header>
+                  </Column>
+                  <Column minScreenWidth="Tablet" id="trackingDash_BoxProductCodeColumn" popinDisplay="Inline" demandPopin="true" hAlign="Center">
+                       <header>
+                         <Text text="Material Code" id="trackingDash_boxProductCodeText" />
+                       </header>
+                  </Column>
+                  <Column minScreenWidth="Tablet" id="trackingDash_qtyCodeColumn" popinDisplay="Inline" demandPopin="true" hAlign="Center">
+                       <header>
+                         <Text text="Quantity (Pcs)" id="trackingDash_qtyIDCodeText" />
+                       </header>
+                  </Column>
+                  <Column minScreenWidth="Tablet" id="trackingDash_bacthIDCodeColumn" popinDisplay="Inline" demandPopin="true" hAlign="Center">
+                       <header>
+                         <Text text="Batch ID" id="trackingDash_bacthIDCodeText" />
+                       </header>
+                  </Column>
+                  <Column hAlign="Center" id="trackingDash_boxbatchIdColumn" demandPopin="true" minScreenWidth="Tablet" popinDisplay="Inline">
+                       <header>
+                         <Text text="Production Order" id="trackingDash_boxBatchIdText"/>
+                       </header>
+                  </Column>
+                  <Column hAlign="Center" id="trackingDash_boxQrCodeColumn" demandPopin="true" minScreenWidth="Tablet" popinDisplay="Inline">
+                    <header>
+                      <Text text=" Box Qr Code" id="trackingDash_boxQrCodeText" />
+                    </header>
+                  </Column>
+                     
+                   </columns>
+                   <ColumnListItem class="borderedRow" id="trackingDash_boxCoumnList">
+                     <cells>
+                       <Text id="trackingDash_boxProductionOrderValue" text="{boxModelData>ID}" />
+                        <Text id="trackingDash_boxMaterialValue" text="{boxModelData>Material}" />
+                        <Text id="trackingDash_qtyValue" text="{boxModelData>piece}" />
+                        <Text id="trackingDash_batchValue" text="{boxModelData>batchID}" />
+                         <Text id="trackingDash_boxBatchIdValue" text="{boxModelData>ProductionOrder}" />
+                       <Link text="{boxModelData>BoxQRCode}" id="trackingDash_boxQrCodeLink" press="onDashboardBoxQrCode"/>
+                     
+                     
+                     </cells>
+                   </ColumnListItem>
+                 </Table>
+
+        </IconTabFilter>
+
+		</items>
+	</IconTabBar>
+                    </l:BlockLayoutCell>
+                </l:BlockLayoutRow>
+            </l:BlockLayout>
+        </l:VerticalLayout>
+
+    </ScrollContainer>
+</mvc:View>
